@@ -8,7 +8,7 @@
 
 services:
   n8n:
-    image: n8n:latest
+    image: n8nio/n8n:latest
     restart: unless-stopped
     ports:
       - "5678:5678"
@@ -19,6 +19,8 @@ services:
       - WEBHOOK_URL=http://localhost:5678/
       - N8N_WEBHOOK_SECRET=${N8N_WEBHOOK_SECRET:?set in .env}
       - CONVEX_SITE_URL=${CONVEX_SITE_URL:?set in .env}
+      - NODE_FUNCTION_ALLOW_BUILTIN=crypto
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       - TZ=Asia/Dhaka
     volumes:
       - n8n_data:/home/node/.n8n
