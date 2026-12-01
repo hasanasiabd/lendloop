@@ -1,0 +1,27 @@
+# LendLoop — n8n (local development)
+# A real .env file must exist next to this file before running:
+#   N8N_WEBHOOK_SECRET=<shared secret, must match the Convex env var of the same name>
+#   CONVEX_SITE_URL=https://<deployment>.convex.site
+#   N8N_BASIC_AUTH_USER=<username>
+#   N8N_BASIC_AUTH_PASSWORD=<password>
+# Never commit the real .env file. All values below are placeholders only.
+
+services:
+  n8n:
+    image: n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD:-change-me}
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_WEBHOOK_SECRET=${N8N_WEBHOOK_SECRET:?set in .env}
+      - CONVEX_SITE_URL=${CONVEX_SITE_URL:?set in .env}
+      - TZ=Asia/Dhaka
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

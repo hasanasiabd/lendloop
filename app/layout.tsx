@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+import { Providers } from "./providers";
+import { AuthButtons } from "../components/AuthButtons";
+import { SyncProfile } from "../components/SyncProfile";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "LendLoop — Borrow what you need. Lend what you don't.",
+  description:
+    "A neighborhood tool-lending board with automated notifications and reminders.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900">
+        <Providers>
+          <SyncProfile />
+          <header className="border-b border-zinc-200 bg-white">
+            <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+              <Link href="/" className="text-xl font-bold tracking-tight">
+                <span className="text-emerald-600">Lend</span>Loop
+              </Link>
+              <nav className="flex items-center gap-4 text-sm">
+                <Link href="/" className="hover:text-emerald-700">
+                  Browse tools
+                </Link>
+                <Link href="/dashboard" className="hover:text-emerald-700">
+                  Dashboard
+                </Link>
+                <AuthButtons />
+              </nav>
+            </div>
+          </header>
+          <main className="flex-1">{children}</main>
+          <footer className="border-t border-zinc-200 bg-white py-4 text-center text-xs text-zinc-500">
+            LendLoop — a fictional neighborhood tool-lending board. Built
+            with Next.js, Clerk, Convex, and n8n.
+          </footer>
+        </Providers>
+      </body>
+    </html>
+  );
+}
