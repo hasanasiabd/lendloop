@@ -21,7 +21,7 @@ import {
 /**
  * Define a query in this Convex app's public API.
  *
- * This function will be allowed to read from your Convex database and will be accessible from the client.
+ * This function will be allowed to read your Convex database and will be accessible from the client.
  *
  * @param func - The query function. It receives a {@link QueryCtx} as its first argument.
  * @returns The wrapped query. Include this as an `export` to name it and make it accessible.
@@ -61,9 +61,12 @@ export const internalMutation = internalMutationGeneric;
 /**
  * Define an action in this Convex app's public API.
  *
- * An action is a function that can execute code on the server, call third-party APIs, and interact with the database via queries and mutations.
+ * An action is a function which can execute any JavaScript code, including non-deterministic
+ * code and code with side-effects, like calling third-party services.
+ * They can be run in Convex's JavaScript environment or in Node.js using the "use node" directive.
+ * They can interact with the database indirectly by calling queries and mutations using the {@link ActionCtx}.
  *
- * @param func - The action function. It receives a {@link ActionCtx} as its first argument.
+ * @param func - The action. It receives an {@link ActionCtx} as its first argument.
  * @returns The wrapped action. Include this as an `export` to name it and make it accessible.
  */
 export const action = actionGeneric;
@@ -71,15 +74,28 @@ export const action = actionGeneric;
 /**
  * Define an action that is only accessible from other Convex functions (but not from the client).
  *
- * @param func - The action function. It receives a {@link ActionCtx} as its first argument.
- * @returns The wrapped action. Include this as an `export` to name it and make it accessible.
+ * @param func - The function. It receives an {@link ActionCtx} as its first argument.
+ * @returns The wrapped function. Include this as an `export` to name it and make it accessible.
  */
 export const internalAction = internalActionGeneric;
 
 /**
- * Define an HTTP action in this Convex app's public API.
+ * Define an HTTP action.
  *
- * @param func - The HTTP action function. It receives an {@link ActionCtx} as its first argument and a `Request` object as its second argument.
- * @returns The wrapped HTTP action. Include this as an `export` to name it and make it accessible.
+ * The wrapped function will be used to respond to HTTP requests received
+ * by a Convex deployment if the requests matches the path and method where
+ * this action is routed. Be sure to route your httpAction in `convex/http.js`.
+ *
+ * @param func - The function. It receives an {@link ActionCtx} as its first argument
+ * and a Fetch API `Request` object as its second.
+ * @returns The wrapped function. Import this function from `convex/http.js` and route it to hook it up.
  */
 export const httpAction = httpActionGeneric;
+
+/**
+ * Typesafe environment variables.
+ *
+ * This includes platform-provided env vars and any variables declared in
+ * `convex.config.ts`.
+ */
+export const env = process.env;

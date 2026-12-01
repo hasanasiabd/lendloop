@@ -29,7 +29,7 @@ export default function DashboardPage() {
   if (!HAS_CLERK) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
           Sign-in is not configured yet — add your Clerk keys to{" "}
           <code>.env.local</code> (see README) and sign in to use the
           dashboard.
@@ -40,7 +40,7 @@ export default function DashboardPage() {
   if (me === undefined) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
-        <p className="text-zinc-500">Loading…</p>
+        <p className="text-zinc-500 dark:text-zinc-400">Loading…</p>
       </div>
     );
   }
@@ -48,8 +48,15 @@ export default function DashboardPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="mt-4 text-zinc-600">
+        <p className="mt-4 text-zinc-600 dark:text-zinc-400">
           Please sign in to lend or borrow tools.
+        </p>
+        <p className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+          Already signed in but still seeing this? Convex does not know your
+          Clerk login yet — run `npx convex env set
+          CLERK_JWT_ISSUER_DOMAIN https://&lt;your-frontend-api-url&gt;`
+          (see README step 2), make sure `convex/auth.config.ts` exists,
+          then sign out and sign in again.
         </p>
       </div>
     );
@@ -62,7 +69,7 @@ export default function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Signed in as {me.name ?? me.email ?? "neighbor"}
             {isAdmin ? " · Admin" : ""}
             {me.trustedLender ? " · Trusted Lender" : ""}
@@ -81,14 +88,14 @@ export default function DashboardPage() {
               setNotice(e instanceof Error ? e.message : "Seeding failed");
             }
           }}
-          className="cursor-pointer rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-sm hover:bg-zinc-100"
+          className="cursor-pointer rounded-full border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-4 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
         >
           Load sample tools
         </button>
       </div>
 
       {notice && (
-        <p className="mt-4 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm">
+        <p className="mt-4 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 px-4 py-2 text-sm">
           {notice}
         </p>
       )}
@@ -101,7 +108,7 @@ export default function DashboardPage() {
             className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium ${
               tab === t.id
                 ? "bg-emerald-600 text-white"
-                : "border border-zinc-300 bg-white hover:bg-zinc-100"
+                : "border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800"
             }`}
           >
             {t.label}
@@ -132,14 +139,14 @@ function BrowseTab({ onNotice }: { onNotice: (m: string) => void }) {
   return (
     <section>
       <div className="flex items-center gap-3">
-        <label className="text-sm text-zinc-600" htmlFor="category-filter">
+        <label className="text-sm text-zinc-600 dark:text-zinc-400" htmlFor="category-filter">
           Filter by category
         </label>
         <select
           id="category-filter"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm"
+          className="rounded-lg border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-3 py-1.5 text-sm"
         >
           <option value="">All categories</option>
           {CATEGORIES.map((c) => (
@@ -151,9 +158,9 @@ function BrowseTab({ onNotice }: { onNotice: (m: string) => void }) {
       </div>
 
       {tools === undefined ? (
-        <p className="mt-6 text-zinc-500">Loading tools…</p>
+        <p className="mt-6 text-zinc-500 dark:text-zinc-400">Loading tools…</p>
       ) : tools.length === 0 ? (
-        <p className="mt-6 text-zinc-500">
+        <p className="mt-6 text-zinc-500 dark:text-zinc-400">
           No tools match. List one from the “My listings” tab.
         </p>
       ) : (
@@ -161,12 +168,12 @@ function BrowseTab({ onNotice }: { onNotice: (m: string) => void }) {
           {tools.map((tool) => (
             <li
               key={tool._id}
-              className="rounded-xl border border-zinc-200 bg-white p-4"
+              className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="font-medium">{tool.name}</h3>
-                  <p className="text-sm text-zinc-500 capitalize">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 capitalize">
                     {tool.category} · {tool.condition}
                   </p>
                   <p className="mt-1 text-sm">{tool.description}</p>
@@ -177,14 +184,14 @@ function BrowseTab({ onNotice }: { onNotice: (m: string) => void }) {
                       ? "bg-emerald-100 text-emerald-800"
                       : tool.status === "borrowed"
                         ? "bg-amber-100 text-amber-800"
-                        : "bg-zinc-200 text-zinc-600"
+                        : "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400"
                   }`}
                 >
                   {tool.status}
                 </span>
               </div>
               {tool.isMine ? (
-                <p className="mt-3 text-xs text-zinc-500">
+                <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
                   Your listing — manage it under “My listings”.
                 </p>
               ) : (
@@ -213,7 +220,7 @@ function BorrowForm({
 
   return (
     <form
-      className="mt-3 flex flex-wrap items-end gap-2 border-t border-zinc-100 pt-3"
+      className="mt-3 flex flex-wrap items-end gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3"
       onSubmit={async (e) => {
         e.preventDefault();
         if (!start || !end) {
@@ -234,22 +241,22 @@ function BorrowForm({
         }
       }}
     >
-      <label className="text-xs text-zinc-600">
+      <label className="text-xs text-zinc-600 dark:text-zinc-400">
         From
         <input
           type="date"
           value={start}
           onChange={(e) => setStart(e.target.value)}
-          className="mt-0.5 block rounded-lg border border-zinc-300 px-2 py-1 text-sm"
+          className="mt-0.5 block rounded-lg border border-zinc-300 px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
       </label>
-      <label className="text-xs text-zinc-600">
+      <label className="text-xs text-zinc-600 dark:text-zinc-400">
         To
         <input
           type="date"
           value={end}
           onChange={(e) => setEnd(e.target.value)}
-          className="mt-0.5 block rounded-lg border border-zinc-300 px-2 py-1 text-sm"
+          className="mt-0.5 block rounded-lg border border-zinc-300 px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
       </label>
       <button
@@ -290,7 +297,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
     <section>
       <form
         onSubmit={handleCreate}
-        className="rounded-xl border border-zinc-200 bg-white p-4"
+        className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
       >
         <h2 className="font-semibold">List a tool</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -301,7 +308,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
               onChange={(e) => setName(e.target.value)}
               required
               placeholder="e.g. Cordless Drill"
-              className="mt-1 block w-full rounded-lg border border-zinc-300 px-3 py-1.5"
+              className="mt-1 block w-full rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </label>
           <label className="text-sm">
@@ -309,7 +316,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5"
+              className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-3 py-1.5"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c} className="capitalize">
@@ -323,7 +330,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5"
+              className="mt-1 block w-full rounded-lg border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-3 py-1.5"
             >
               {CONDITIONS.map((c) => (
                 <option key={c} value={c}>
@@ -339,7 +346,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
               onChange={(e) => setDescription(e.target.value)}
               required
               placeholder="What is it, what is included?"
-              className="mt-1 block w-full rounded-lg border border-zinc-300 px-3 py-1.5"
+              className="mt-1 block w-full rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </label>
         </div>
@@ -353,9 +360,9 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
 
       <h2 className="mt-8 font-semibold">Your listings</h2>
       {tools === undefined ? (
-        <p className="mt-3 text-zinc-500">Loading…</p>
+        <p className="mt-3 text-zinc-500 dark:text-zinc-400">Loading…</p>
       ) : tools.length === 0 ? (
-        <p className="mt-3 text-zinc-500">
+        <p className="mt-3 text-zinc-500 dark:text-zinc-400">
           You have not listed anything yet — use the form above, or “Load
           sample tools”.
         </p>
@@ -364,10 +371,10 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
           {tools.map((tool) => (
             <li
               key={tool._id}
-              className="rounded-xl border border-zinc-200 bg-white p-4"
+              className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
             >
               <h3 className="font-medium">{tool.name}</h3>
-              <p className="text-sm text-zinc-500 capitalize">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 capitalize">
                 {tool.category} · {tool.condition} · {tool.status}
               </p>
               <p className="mt-1 text-sm">{tool.description}</p>
@@ -389,7 +396,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
                     }
                   }}
                   disabled={tool.status === "borrowed"}
-                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 text-xs hover:bg-zinc-100 disabled:opacity-50"
+                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50"
                 >
                   {tool.status === "available"
                     ? "Mark unavailable"
@@ -409,7 +416,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
                       );
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50"
+                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                 >
                   Delete
                 </button>
@@ -445,7 +452,7 @@ function MyRequestsTab({ onNotice }: { onNotice: (m: string) => void }) {
                   onNotice(err instanceof Error ? err.message : "Failed");
                 }
               }}
-              className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 text-xs hover:bg-zinc-100"
+              className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
             >
               Cancel request
             </button>
@@ -508,7 +515,7 @@ function IncomingTab({ onNotice }: { onNotice: (m: string) => void }) {
                     onNotice(err instanceof Error ? err.message : "Failed");
                   }
                 }}
-                className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 text-xs hover:bg-zinc-100"
+                className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
                 Decline
               </button>
@@ -530,23 +537,23 @@ function RequestList({
   actions: (r: Doc<"requests">) => React.ReactNode;
 }) {
   if (requests === undefined) {
-    return <p className="text-zinc-500">Loading…</p>;
+    return <p className="text-zinc-500 dark:text-zinc-400">Loading…</p>;
   }
   if (requests.length === 0) {
-    return <p className="text-zinc-500">{emptyText}</p>;
+    return <p className="text-zinc-500 dark:text-zinc-400">{emptyText}</p>;
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {requests.map((r) => (
         <li
           key={r._id}
-          className="rounded-xl border border-zinc-200 bg-white p-4"
+          className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
         >
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-medium">{r.toolName}</h3>
             <StatusBadge status={r.status} />
           </div>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             {formatDate(r.startDate)} – {formatDate(r.endDate)}
           </p>
           <p className="text-xs text-zinc-400">
@@ -565,11 +572,11 @@ function StatusBadge({ status }: { status: string }) {
     approved: "bg-emerald-100 text-emerald-800",
     declined: "bg-red-100 text-red-800",
     returned: "bg-sky-100 text-sky-800",
-    cancelled: "bg-zinc-200 text-zinc-600",
+    cancelled: "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400",
   };
   return (
     <span
-      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${colors[status] ?? "bg-zinc-200 text-zinc-600"}`}
+      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${colors[status] ?? "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400"}`}
     >
       {status}
     </span>
@@ -583,16 +590,16 @@ function LoansTab() {
   // Captured once on mount so the overdue check is stable across renders.
   const [now] = useState(() => Date.now());
 
-  if (loans === undefined) return <p className="text-zinc-500">Loading…</p>;
+  if (loans === undefined) return <p className="text-zinc-500 dark:text-zinc-400">Loading…</p>;
   if (loans.length === 0) {
-    return <p className="text-zinc-500">No loans yet — approve a request to create one.</p>;
+    return <p className="text-zinc-500 dark:text-zinc-400">No loans yet — approve a request to create one.</p>;
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {loans.map((loan) => (
         <li
           key={loan._id}
-          className="rounded-xl border border-zinc-200 bg-white p-4"
+          className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
         >
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-medium">{loan.toolName}</h3>
@@ -612,7 +619,7 @@ function LoansTab() {
                   : "On loan"}
             </span>
           </div>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Due {formatDate(loan.dueDate)}
             {loan.returnedAt && ` · returned ${formatDate(loan.returnedAt)}`}
           </p>
@@ -627,11 +634,11 @@ function LoanActivity({ loanId }: { loanId: Id<"loans"> }) {
   const events = useQuery(api.loans.recentActivity, { loanId });
   if (!events || events.length === 0) return null;
   return (
-    <div className="mt-3 border-t border-zinc-100 pt-2">
-      <p className="text-xs font-medium text-zinc-500">Automation activity</p>
+    <div className="mt-3 border-t border-zinc-100 dark:border-zinc-800 pt-2">
+      <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Automation activity</p>
       <ul className="mt-1 space-y-0.5">
         {events.slice(0, 3).map((e) => (
-          <li key={e._id} className="text-xs text-zinc-500">
+          <li key={e._id} className="text-xs text-zinc-500 dark:text-zinc-400">
             {e.message} · {timeAgo(e.createdAt)}
           </li>
         ))}
@@ -654,15 +661,15 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
       <div>
         <h2 className="font-semibold">All loans</h2>
         {loans === undefined ? (
-          <p className="mt-2 text-sm text-zinc-500">Loading…</p>
+          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : loans.length === 0 ? (
-          <p className="mt-2 text-sm text-zinc-500">No loans yet.</p>
+          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">No loans yet.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {loans.map((l) => (
               <li
                 key={l._id}
-                className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm"
+                className="rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-sm"
               >
                 {l.toolName} · due {formatDate(l.dueDate)} ·{" "}
                 {l.returnedAt ? "returned" : "out"}
@@ -675,13 +682,13 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
       <div>
         <h2 className="font-semibold">Users &amp; Trusted Lenders</h2>
         {users === undefined ? (
-          <p className="mt-2 text-sm text-zinc-500">Loading…</p>
+          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {users.map((u) => (
               <li
                 key={u._id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-sm"
               >
                 <span>
                   {u.name ?? u.email ?? u.clerkId} · {u.role}
@@ -700,7 +707,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
                       );
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 text-xs hover:bg-zinc-100"
+                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 >
                   {u.trustedLender ? "Remove Trusted badge" : "Mark Trusted Lender"}
                 </button>
@@ -713,13 +720,13 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
       <div>
         <h2 className="font-semibold">Remove any listing</h2>
         {tools === undefined ? (
-          <p className="mt-2 text-sm text-zinc-500">Loading…</p>
+          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {tools.map((t) => (
               <li
                 key={t._id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-sm"
               >
                 <span>
                   {t.name} · <span className="capitalize">{t.category}</span> ·{" "}
@@ -736,7 +743,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
                       onNotice(err instanceof Error ? err.message : "Failed");
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50"
+                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                 >
                   Remove listing
                 </button>

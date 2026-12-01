@@ -100,11 +100,21 @@ You need three free accounts. Nothing here creates them for you.
    project, generates real `_generated/` types, and deploys the functions.
    It also writes `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` into
    `.env.local`.
-3. In the Convex dashboard, connect Clerk so Convex accepts Clerk JWTs:
-   **Settings → Authentication → Add Clerk** and paste your Clerk
-   **Issuer URL** (Clerk Dashboard → API Keys → "Issuer URL", looks like
-   `https://<something>.clerk.accounts.dev`). Without this step, signed-in
-   users get "Not signed in" errors from Convex.
+3. Connect Clerk to Convex so Convex accepts Clerk JWTs. There is no
+   "Add Provider" button for this in the Convex dashboard — it is done
+   with code plus one command (see the Convex + Clerk docs):
+   a. In the Clerk dashboard, activate the **Convex integration**
+      (Integrations → Convex). This creates the "convex" JWT template.
+   b. Set your Clerk Frontend API URL as an env var on the deployment
+      (run in the project folder — use your own URL from Clerk
+      Dashboard → API Keys → "Frontend API URL", looks like
+      `https://<something>.clerk.accounts.dev`):
+      `npx convex env set CLERK_JWT_ISSUER_DOMAIN https://<your-frontend-api-url>`
+   c. The repo already contains `convex/convex.config.ts` (declares the
+      env var) and `convex/auth.config.ts` (validates Clerk tokens
+      against it). With `npx convex dev` running, it picks these up and
+      deploys the auth config automatically. Without this step,
+      signed-in users get "Not signed in" errors from Convex.
 
 **n8n** — local Docker (free) or https://cloud.n8n.io (free trial)
 
