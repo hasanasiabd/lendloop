@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -33,8 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SyncProfile />
           <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
             <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-              <Link href="/" className="text-xl font-bold tracking-tight">
-                <span className="text-emerald-600">Lend</span>Loop
+              <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
+                <Image src="/icon.svg" alt="LendLoop" width={28} height={28} />
+                <span>
+                  <span className="text-emerald-600">Lend</span>Loop
+                </span>
               </Link>
               <nav className="flex items-center gap-4 text-sm">
                 <Link href="/" className="text-zinc-700 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400">
