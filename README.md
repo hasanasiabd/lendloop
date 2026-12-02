@@ -2,12 +2,23 @@
 
 > **Borrow what you need. Lend what you don't.**
 
+**Live demo:** https://lendloop-plum.vercel.app/
+
+**Repository:** https://github.com/hasanasiabd/lendloop
+
 LendLoop is a take-home assignment app: neighbors list tools they are
 willing to lend, request to borrow from each other, and receive automated
 notifications and reminders handled by n8n.
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 · Clerk
 (auth) · Convex (data + backend logic) · n8n (workflow automation).
+
+## Try it
+
+Open the [live demo](https://lendloop-plum.vercel.app/) — the public
+page works without signing in. Sign up (email or Google via Clerk) to
+lend and borrow, then use **Dashboard → Load sample tools** to seed six
+example listings.
 
 ## Features
 
@@ -57,6 +68,7 @@ app/                    Next.js App Router pages
   page.tsx              Public page (available tools)
   dashboard/page.tsx    Authenticated dashboard (all views + admin panel)
   sign-in/ sign-up/     Clerk auth pages
+  icon.svg              LendLoop loop-arrow icon (favicon + header)
   providers.tsx         Clerk + Convex providers (graceful without keys)
 components/             AuthButtons, SyncProfile (creates Convex profile)
 convex/
@@ -139,6 +151,19 @@ Fill in:
 | `CONVEX_SITE_URL` | Same as `NEXT_PUBLIC_CONVEX_URL` (e.g. `https://<deployment>.convex.site`) |
 | `N8N_BASIC_AUTH_USER` / `N8N_BASIC_AUTH_PASSWORD` | Pick your own values for local n8n login |
 
+Two things that catch people out:
+
+- `N8N_REQUEST_WEBHOOK_URL` and `N8N_WEBHOOK_SECRET` are read by the
+  **Convex cloud** (the notify action runs there), so they must be set as
+  **Convex deployment env vars**, not just in `.env.local`:
+  ```bash
+  npx convex env set N8N_REQUEST_WEBHOOK_URL https://<your-n8n>/webhook/lendloop/request-event
+  npx convex env set N8N_WEBHOOK_SECRET <your-secret>
+  ```
+- Convex cloud cannot reach `http://localhost:5678`. For local testing,
+  expose n8n with a public tunnel (e.g. ngrok) and use that URL for
+  `N8N_REQUEST_WEBHOOK_URL`.
+
 ### 4. n8n (local Docker)
 
 ```bash
@@ -187,6 +212,21 @@ npx convex run users:setRole '{"clerkId": "user_...", "role": "admin"}'
 Your Clerk user id is visible in the Clerk Dashboard → Users, or in the
 Convex Dashboard → Data → `users` table (`clerkId` field). You can also
 change the `role` field directly in that table.
+
+## Deployment
+
+The live demo runs on Vercel: https://lendloop-plum.vercel.app/
+
+To deploy your own copy:
+
+1. Push this repo to GitHub and import it in Vercel.
+2. Set the same environment variables as in `.env.example` in
+   Vercel → Project → Settings → Environment Variables.
+3. `N8N_REQUEST_WEBHOOK_URL` must be a **public URL** (your n8n Cloud
+   webhook, or a tunnel URL) — never `localhost`, Vercel cannot reach it.
+4. `N8N_BASIC_AUTH_USER` / `N8N_BASIC_AUTH_PASSWORD` are not needed on
+   Vercel (they only protect the local Docker n8n).
+5. Every push to `main` redeploys automatically.
 
 ## Architecture
 
@@ -268,9 +308,6 @@ go live), idempotent write-backs, and a shared error workflow.
   instead of the default SQLite, enable Convex scheduled functions as a
   fallback for overdue reminders, and add monitoring (Sentry) and
   end-to-end tests for the borrow/approve/return flows.
-- **Deployment:** deploy the Next.js app on Vercel with the production
-  Clerk/Convex environment variables, and point n8n at the production
-  Convex site URL.
 
 ## Scripts
 
@@ -280,3 +317,7 @@ npm run build   # production build (passes with no keys set)
 npm run start   # serve the production build
 npm run lint    # eslint
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
