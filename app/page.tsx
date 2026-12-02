@@ -13,11 +13,10 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <section className="rounded-2xl bg-emerald-600 px-6 py-10 text-white sm:px-10">
-        <h1 className="text-3xl font-bold sm:text-4xl">LendLoop</h1>
-        <p className="mt-2 text-lg text-emerald-100">
-          Borrow what you need. Lend what you don&apos;t.
-        </p>
+      <section className="rounded-2xl bg-emerald-700 px-6 py-10 text-white sm:px-10">
+        <h1 className="max-w-2xl text-3xl font-medium sm:text-4xl">
+          Borrow what you need. Lend what you don&apos;t
+        </h1>
         <p className="mt-4 max-w-2xl text-emerald-50">
           A neighborhood tool-lending board. Neighbors list tools they are
           willing to lend, request to borrow from each other, and get
@@ -25,9 +24,9 @@ export default function HomePage() {
         </p>
         <div className="mt-6">
           {HAS_CLERK ? (
-            <AuthButtons />
+            <AuthButtons variant="onAccent" />
           ) : (
-            <span className="rounded-full bg-white px-4 py-2 text-sm font-medium text-emerald-700">
+            <span className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-emerald-700">
               Sign in to lend or borrow
             </span>
           )}
@@ -43,7 +42,7 @@ export default function HomePage() {
       )}
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Available tools</h2>
+        <h2 className="text-xl font-medium">Available tools</h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Public view shows name and category only — no owner details.
         </p>

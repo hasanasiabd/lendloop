@@ -33,11 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <SyncProfile />
           <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-              <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
+            <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+              <Link href="/" className="flex items-center gap-2 text-xl font-semibold">
                 <Image src="/icon.svg" alt="LendLoop" width={28} height={28} />
                 <span>
-                  <span className="text-emerald-600">Lend</span>Loop
+                  <span className="text-emerald-700 dark:text-emerald-400">Lend</span>Loop
                 </span>
               </Link>
               <nav className="flex items-center gap-4 text-sm">

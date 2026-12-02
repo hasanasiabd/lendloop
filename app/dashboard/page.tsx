@@ -47,7 +47,7 @@ export default function DashboardPage() {
   if (me === null) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-medium">Dashboard</h1>
         <p className="mt-4 text-zinc-600 dark:text-zinc-400">
           Please sign in to lend or borrow tools.
         </p>
@@ -68,7 +68,7 @@ export default function DashboardPage() {
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
+          <h1 className="text-2xl font-medium">Dashboard</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Signed in as {me.name ?? me.email ?? "neighbor"}
             {isAdmin ? " · Admin" : ""}
@@ -88,7 +88,7 @@ export default function DashboardPage() {
               setNotice(e instanceof Error ? e.message : "Seeding failed");
             }
           }}
-          className="cursor-pointer rounded-full border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-4 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          className="cursor-pointer rounded-lg border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 px-4 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
         >
           Load sample tools
         </button>
@@ -100,15 +100,15 @@ export default function DashboardPage() {
         </p>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-6 inline-flex flex-wrap gap-1 rounded-lg border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-900">
         {TABS.filter((t) => t.id !== "admin" || isAdmin).map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium ${
               tab === t.id
-                ? "bg-emerald-600 text-white"
-                : "border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
+                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
             }`}
           >
             {t.label}
@@ -178,15 +178,16 @@ function BrowseTab({ onNotice }: { onNotice: (m: string) => void }) {
                   </p>
                   <p className="mt-1 text-sm">{tool.description}</p>
                 </div>
-                <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                    tool.status === "available"
-                      ? "bg-emerald-100 text-emerald-800"
-                      : tool.status === "borrowed"
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400"
-                  }`}
-                >
+                <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      tool.status === "available"
+                        ? "bg-emerald-500"
+                        : tool.status === "borrowed"
+                          ? "bg-amber-500"
+                          : "bg-zinc-400"
+                    }`}
+                  />
                   {tool.status}
                 </span>
               </div>
@@ -261,7 +262,7 @@ function BorrowForm({
       </label>
       <button
         type="submit"
-        className="cursor-pointer rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+        className="cursor-pointer rounded-lg bg-emerald-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-800"
       >
         Request to borrow
       </button>
@@ -299,7 +300,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
         onSubmit={handleCreate}
         className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-4"
       >
-        <h2 className="font-semibold">List a tool</h2>
+        <h2 className="font-medium">List a tool</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="text-sm">
             Name
@@ -352,13 +353,13 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
         </div>
         <button
           type="submit"
-          className="mt-4 cursor-pointer rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+          className="mt-4 cursor-pointer rounded-lg bg-emerald-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-800"
         >
           List this tool
         </button>
       </form>
 
-      <h2 className="mt-8 font-semibold">Your listings</h2>
+      <h2 className="mt-8 font-medium">Your listings</h2>
       {tools === undefined ? (
         <p className="mt-3 text-zinc-500 dark:text-zinc-400">Loading…</p>
       ) : tools.length === 0 ? (
@@ -396,7 +397,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
                     }
                   }}
                   disabled={tool.status === "borrowed"}
-                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50"
+                  className="cursor-pointer rounded-md border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50"
                 >
                   {tool.status === "available"
                     ? "Mark unavailable"
@@ -416,7 +417,7 @@ function MyListingsTab({ onNotice }: { onNotice: (m: string) => void }) {
                       );
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+                  className="cursor-pointer rounded-md border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                 >
                   Delete
                 </button>
@@ -452,7 +453,7 @@ function MyRequestsTab({ onNotice }: { onNotice: (m: string) => void }) {
                   onNotice(err instanceof Error ? err.message : "Failed");
                 }
               }}
-              className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="cursor-pointer rounded-md border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
             >
               Cancel request
             </button>
@@ -462,12 +463,12 @@ function MyRequestsTab({ onNotice }: { onNotice: (m: string) => void }) {
               onClick={async () => {
                 try {
                   await markReturned({ requestId: r._id });
-                  onNotice("Marked as returned. Thanks!");
+                  onNotice("Marked as returned.");
                 } catch (err) {
                   onNotice(err instanceof Error ? err.message : "Failed");
                 }
               }}
-              className="cursor-pointer rounded-full bg-emerald-600 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-700"
+              className="cursor-pointer rounded-md bg-emerald-700 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-800"
             >
               Mark as returned
             </button>
@@ -502,7 +503,7 @@ function IncomingTab({ onNotice }: { onNotice: (m: string) => void }) {
                     onNotice(err instanceof Error ? err.message : "Failed");
                   }
                 }}
-                className="cursor-pointer rounded-full bg-emerald-600 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-700"
+                className="cursor-pointer rounded-md bg-emerald-700 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-800"
               >
                 Approve
               </button>
@@ -515,7 +516,7 @@ function IncomingTab({ onNotice }: { onNotice: (m: string) => void }) {
                     onNotice(err instanceof Error ? err.message : "Failed");
                   }
                 }}
-                className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="cursor-pointer rounded-md border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
                 Decline
               </button>
@@ -567,17 +568,16 @@ function RequestList({
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const colors: Record<string, string> = {
-    pending: "bg-amber-100 text-amber-800",
-    approved: "bg-emerald-100 text-emerald-800",
-    declined: "bg-red-100 text-red-800",
-    returned: "bg-sky-100 text-sky-800",
-    cancelled: "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400",
+  const dot: Record<string, string> = {
+    pending: "bg-amber-500",
+    approved: "bg-emerald-500",
+    declined: "bg-red-500",
+    returned: "bg-zinc-400",
+    cancelled: "bg-zinc-400",
   };
   return (
-    <span
-      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${colors[status] ?? "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 dark:text-zinc-400"}`}
-    >
+    <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+      <span className={`h-1.5 w-1.5 rounded-full ${dot[status] ?? "bg-zinc-400"}`} />
       {status}
     </span>
   );
@@ -603,15 +603,16 @@ function LoansTab() {
         >
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-medium">{loan.toolName}</h3>
-            <span
-              className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                loan.returnedAt
-                  ? "bg-sky-100 text-sky-800"
-                  : now > loan.dueDate
-                    ? "bg-red-100 text-red-800"
-                    : "bg-emerald-100 text-emerald-800"
-              }`}
-            >
+            <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  loan.returnedAt
+                    ? "bg-zinc-400"
+                    : now > loan.dueDate
+                      ? "bg-red-500"
+                      : "bg-emerald-500"
+                }`}
+              />
               {loan.returnedAt
                 ? "Returned"
                 : now > loan.dueDate
@@ -659,7 +660,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="font-semibold">All loans</h2>
+        <h2 className="font-medium">All loans</h2>
         {loans === undefined ? (
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : loans.length === 0 ? (
@@ -680,7 +681,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
       </div>
 
       <div>
-        <h2 className="font-semibold">Users &amp; Trusted Lenders</h2>
+        <h2 className="font-medium">Users &amp; Trusted Lenders</h2>
         {users === undefined ? (
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : (
@@ -707,7 +708,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
                       );
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="cursor-pointer rounded-md border border-zinc-300 px-3 py-1 dark:border-zinc-700 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 >
                   {u.trustedLender ? "Remove Trusted badge" : "Mark Trusted Lender"}
                 </button>
@@ -718,7 +719,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
       </div>
 
       <div>
-        <h2 className="font-semibold">Remove any listing</h2>
+        <h2 className="font-medium">Remove any listing</h2>
         {tools === undefined ? (
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
         ) : (
@@ -743,7 +744,7 @@ function AdminTab({ onNotice }: { onNotice: (m: string) => void }) {
                       onNotice(err instanceof Error ? err.message : "Failed");
                     }
                   }}
-                  className="cursor-pointer rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+                  className="cursor-pointer rounded-md border border-red-300 px-3 py-1 text-xs text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                 >
                   Remove listing
                 </button>
